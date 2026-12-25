@@ -14,7 +14,7 @@
 (async()=>{const t=document.getElementById('t'),b=document.querySelector('#b b'),erro=m=>{t.textContent=m;document.getElementById('b').remove()};
 let k=location.hash.slice(1);try{k?localStorage.setItem('chave-natal',k):k=localStorage.getItem('chave-natal')||''}catch(e){}
 if(!/^[\w-]{22}$/.test(k))return erro('Este presente só abre pelo link completo.');
-try{const r=await fetch('p.bin?v=my3dvqus');if(!r.ok)throw 0;const T=6944232,P=[];let n=0;const l=r.body.getReader();for(;;){const {done,value}=await l.read();if(done)break;P.push(value);n+=value.length;b.style.width=Math.min(100,n/T*100)+'%'}
+try{const r=await fetch('p.bin?v=my3efbah');if(!r.ok)throw 0;const T=7687286,P=[];let n=0;const l=r.body.getReader();for(;;){const {done,value}=await l.read();if(done)break;P.push(value);n+=value.length;b.style.width=Math.min(100,n/T*100)+'%'}
 const d=new Uint8Array(await new Blob(P).arrayBuffer()),K=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
 let h;try{h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},K,d.slice(12)))}catch(e){return erro('Este link veio incompleto. Peça o link de novo.')}
 document.open();document.write(h);document.close()}catch(e){erro('A internet falhou. Recarregue a página.')}})();
